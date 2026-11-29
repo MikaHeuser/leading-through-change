@@ -1,25 +1,27 @@
 {
   "_help": "Main event details. Edit the values, keep the keys. Dates use YYYY-MM-DD, times use 24h HH:MM in the event's local time.",
   "name": "Leading Through Change",
-  "tagline": "Learn how leaders, alumni and founders stay relevant when change is constant.",
+  "tagline": "Two days with leaders, alumni and founders who stay relevant when change is constant.",
+  "rotatingWords": ["leading", "deciding", "moving", "shaping what's next"],
   "city": "Amsterdam",
   "timezoneOffset": "+01:00",
   "startDate": "2027-03-18",
   "endDate": "2027-03-19",
   "startTime": "09:00",
   "endTime": "18:00",
-  "heroFoot": "When standing still is no option, meet what's next",
+  "ticker": ["Get your ticket", "18–19 March 2027", "Amsterdam", "20+ speakers", "Early bird now open"],
 
-  "aboutTitle": "The man who walks through time",
-  "aboutBody": [
-    "He does not wait for the clock. He steps out of it. Leading Through Change is a two-day conference for people who would rather shape what comes next than react to it.",
-    "Across keynotes, workshops and honest conversations, leaders, alumni and founders share what it really takes to stay relevant — in careers, in teams and in organisations that never stop moving."
+  "aboutTitle": "Two days that change how you lead",
+  "reasons": [
+    { "title": "Leave with a plan", "text": "Not just inspiration. Every workshop ends with something you'll use on Monday morning." },
+    { "title": "Meet your next ally", "text": "400 leaders, alumni and founders in one room, with time set aside to actually talk." },
+    { "title": "Hear it unfiltered", "text": "Honest stories about pivots, failure and staying the course, from people who've lived them." }
   ],
   "stats": [
     { "value": "2", "label": "Days" },
     { "value": "20+", "label": "Speakers" },
     { "value": "3", "label": "Tracks" },
-    { "value": "400", "label": "Attendees" }
+    { "value": "400", "label": "Seats" }
   ],
 
   "themes": [
@@ -41,10 +43,28 @@
     "mapUrl": "https://www.openstreetmap.org/search?query=Amsterdam"
   },
 
+  "tickets": {
+    "_help": "PLACEHOLDER prices and numbers: replace before sharing the site. 'url' is the checkout link for each ticket (leave '#' until you have one). 'earlyBirdEnds' drives the early-bird countdown. Set 'showSeats' to false to hide the seats-left bar, and keep 'sold' up to date if you show it.",
+    "currency": "€",
+    "earlyBirdEnds": "2027-01-31T23:59",
+    "showSeats": true,
+    "capacity": 400,
+    "sold": 0,
+    "note": "Prices include VAT. Tickets are personal and can be transferred to a colleague.",
+    "tiers": [
+      { "name": "Early bird", "price": "249", "was": "349", "per": "per person", "badge": "Best value", "featured": true, "earlyBird": true,
+        "perks": ["Both days, every session", "All workshops (first come, first served)", "Lunch, coffee and networking drinks", "Session recordings afterwards"], "url": "#" },
+      { "name": "Regular", "price": "349", "per": "per person",
+        "perks": ["Both days, every session", "All workshops (first come, first served)", "Lunch, coffee and networking drinks"], "url": "#" },
+      { "name": "Team of 5", "price": "1,245", "per": "for five people",
+        "perks": ["Everything in Early bird, for five", "Reserved seating together", "One invoice for your team"], "url": "#" }
+    ]
+  },
+
   "registration": {
-    "label": "Register",
+    "label": "Get your ticket",
     "url": "#",
-    "text": "Seats are limited. Secure your place and be part of the conversation.",
+    "text": "Seats are limited and the early-bird price won't last. Pick your ticket and be in the room when it happens.",
     "notifyEndpoint": "",
     "_notifyHelp": "Optional: paste a Formspree (formspree.io) form URL here to collect emails. Leave empty to fall back to an email link to contactEmail."
   },

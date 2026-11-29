@@ -17,7 +17,7 @@ The website for the **Leading Through Change** leadership conference. It runs on
 
 | File | What it controls |
 |---|---|
-| `content/event.json` | Name, dates, times, city, about text, stats, themes, venue, registration link, contact email |
+| `content/event.json` | Name, dates, times, city, ticker words, rotating hero words, reasons, stats, themes, venue, **tickets** (prices, perks, checkout links, early-bird deadline, seats sold), contact email |
 | `content/speakers.json` | Speakers. Each `id` is referenced from the agenda |
 | `content/agenda.json` | Days and sessions (times are local to the event) |
 | `content/faq.json` | Questions and answers |

@@ -28,7 +28,12 @@ Conference website for **Leading Through Change**. It's hosted on **GitHub Pages
 ## Run locally
 `python -m http.server 8000`, then open http://localhost:8000. Opening the file directly fails, because `fetch` doesn't work on `file://`.
 
+## Ticket-first layout
+- The page is built to sell tickets: hero CTA + price, gold ticker, sticky ticket bar (hidden while the hero, tickets or final CTA are on screen), ticket tiers from `event.tickets.tiers`, and a final countdown CTA.
+- `tickets.earlyBirdEnds` drives every `[data-eb]` early-bird line. The seats bar only shows when `showSeats` is true and `sold` > 0, so it never shows invented numbers.
+- Motion: gold dust canvas, live clock in the hero, parallax, magnetic buttons, card tilt, split-word headings, flip countdown. All of it is off under `prefers-reduced-motion`, and pointer effects only run on fine pointers.
+
 ## Status / TODO
-- Speakers, date (18–19 Mar 2027), venue, registration URL and contact email are placeholders.
+- Speakers, date (18–19 Mar 2027), venue, ticket prices, checkout URLs and contact email are placeholders.
 - Images in `assets/img/` were cropped from the Colour Book and are low resolution. Replace them with the originals, keeping the same names.
-- The repo isn't created yet. See the README for GitHub setup and how to add a collaborator.
+- Repo: MikaHeuser/leading-through-change, served by GitHub Pages from `main` / root.

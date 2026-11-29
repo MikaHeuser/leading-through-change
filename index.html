@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Leading Through Change</title>
-  <meta name="description" content="Leading Through Change — a leadership conference on staying relevant when change is constant.">
+  <meta name="description" content="Leading Through Change: a two-day leadership conference in Amsterdam. Get your ticket.">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
-  <meta property="og:title" content="Leading Through Change">
+  <meta property="og:title" content="Leading Through Change: get your ticket">
   <meta property="og:image" content="assets/img/hero.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,6 +16,8 @@
 </head>
 <body>
 
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
   <!-- NAV -->
   <header class="nav" id="nav">
     <a class="brand" href="#top" aria-label="Leading Through Change home">
@@ -24,49 +26,64 @@
     </a>
     <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
     <nav class="nav-links">
-      <a href="#about">About</a>
+      <a href="#why">Why go</a>
       <a href="#speakers">Speakers</a>
-      <a href="#agenda">Agenda</a>
-      <a href="#venue">Venue</a>
+      <a href="#agenda">Programme</a>
       <a href="#faq">FAQ</a>
-      <a href="#register" class="btn btn-gold btn-sm" data-bind="registerLabel">Register</a>
+      <a href="#tickets" class="btn btn-gold btn-sm btn-shine">Get tickets</a>
     </nav>
   </header>
 
   <!-- HERO -->
   <section class="hero" id="top">
-    <div class="hero-img" role="img" aria-label="A lone figure standing on a giant clock face"></div>
+    <div class="hero-img" id="heroImg" role="img" aria-label="A lone figure standing on a giant clock face"></div>
+    <canvas class="hero-dust" id="dust" aria-hidden="true"></canvas>
+    <svg class="clock" id="clock" viewBox="-100 -100 200 200" aria-hidden="true">
+      <circle r="96" class="clock-ring"></circle>
+      <g id="clockTicks"></g>
+      <line class="hand h" id="handH" y2="-46"></line>
+      <line class="hand m" id="handM" y2="-70"></line>
+      <line class="hand s" id="handS" y1="14" y2="-84"></line>
+      <circle r="2.6" class="clock-pin"></circle>
+    </svg>
+
     <div class="hero-content">
-      <p class="label spaced">Leading through</p>
-      <h1 class="display">Change</h1>
-      <p class="hero-tag" data-bind="tagline"></p>
+      <p class="label spaced hero-pre">Leading through</p>
+      <h1 class="display" id="heroTitle" aria-label="Change">Change</h1>
+      <p class="hero-tag">Stop reacting. Start <span class="rotator" id="rotator">leading</span>.</p>
       <p class="hero-meta"><span data-bind="dateLabel"></span> · <span data-bind="city"></span></p>
 
-      <div class="countdown" id="countdown" aria-live="polite">
+      <div class="countdown" data-countdown aria-live="off">
         <div><span data-cd="d">00</span><small>Days</small></div>
         <div><span data-cd="h">00</span><small>Hours</small></div>
         <div><span data-cd="m">00</span><small>Min</small></div>
         <div><span data-cd="s">00</span><small>Sec</small></div>
       </div>
-      <p class="live-banner" id="liveBanner" hidden></p>
+      <p class="live-banner" data-live hidden></p>
 
       <div class="hero-cta">
-        <a href="#register" class="btn btn-gold" data-bind="registerLabel">Register</a>
-        <a href="#agenda" class="btn btn-ghost">See the agenda</a>
+        <a href="#tickets" class="btn btn-gold btn-lg btn-shine magnetic">Get your ticket</a>
+        <p class="hero-price"><span class="from">From</span> <strong data-bind="fromPrice"></strong><br><span class="eb" data-eb></span></p>
+      </div>
+
+      <div class="seats" data-seats hidden>
+        <div class="seats-bar"><i></i></div>
+        <p class="label"><span data-seats-text></span></p>
       </div>
     </div>
-    <p class="hero-foot label" data-bind="heroFoot"></p>
+    <a class="hero-scroll label" href="#why" aria-label="Scroll down"><span></span></a>
   </section>
 
-  <!-- ABOUT -->
-  <section class="section paper" id="about">
+  <!-- TICKER -->
+  <div class="ticker" id="ticker" aria-hidden="true"><div class="ticker-track" id="tickerTrack"></div></div>
+
+  <!-- WHY -->
+  <section class="section dark why" id="why">
     <div class="wrap">
-      <p class="eyebrow">01. About</p>
-      <h2 class="heading reveal" data-bind="aboutTitle"></h2>
-      <div class="about-grid">
-        <div class="about-text reveal" data-bind-html="aboutBody"></div>
-        <ul class="stats reveal" id="stats"></ul>
-      </div>
+      <p class="eyebrow gold">01. Why go</p>
+      <h2 class="heading split" data-bind="aboutTitle"></h2>
+      <div class="reasons" id="reasons"></div>
+      <ul class="stats" id="stats"></ul>
     </div>
   </section>
 
@@ -74,8 +91,8 @@
   <section class="section grey" id="themes">
     <div class="wrap">
       <p class="eyebrow">02. Themes</p>
-      <h2 class="heading reveal">What we'll talk about</h2>
-      <div class="themes" id="themesGrid"></div>
+      <h2 class="heading split">Four forces. Two days.</h2>
+      <div class="panels" id="themesGrid"></div>
     </div>
   </section>
 
@@ -83,16 +100,27 @@
   <section class="section dark" id="speakers">
     <div class="wrap">
       <p class="eyebrow gold">03. Speakers</p>
-      <h2 class="heading reveal">Voices of change</h2>
+      <h2 class="heading split">Learn from people who've done it</h2>
       <div class="speakers" id="speakersGrid"></div>
     </div>
   </section>
 
-  <!-- AGENDA -->
-  <section class="section paper" id="agenda">
+  <!-- TICKETS -->
+  <section class="section paper tickets-section" id="tickets">
     <div class="wrap">
-      <p class="eyebrow">04. Agenda</p>
-      <h2 class="heading reveal">The programme</h2>
+      <p class="eyebrow">04. Tickets</p>
+      <h2 class="heading split">Claim your seat</h2>
+      <p class="lead tickets-lead" data-bind="registerText"></p>
+      <div class="tickets" id="ticketGrid"></div>
+      <p class="small muted center tickets-note" data-bind="ticketNote"></p>
+    </div>
+  </section>
+
+  <!-- AGENDA -->
+  <section class="section grey" id="agenda">
+    <div class="wrap">
+      <p class="eyebrow">05. Programme</p>
+      <h2 class="heading split">What you'll get</h2>
 
       <div class="agenda-tools">
         <div class="tabs" id="dayTabs" role="tablist"></div>
@@ -103,6 +131,10 @@
       </div>
       <ol class="agenda" id="agendaList"></ol>
       <p class="muted small" id="agendaEmpty" hidden>No sessions match your filters.</p>
+      <div class="agenda-more">
+        <button class="btn btn-outline" id="agendaMore" hidden>Show the full day</button>
+        <a href="#tickets" class="btn btn-dark magnetic">Book your place</a>
+      </div>
     </div>
   </section>
 
@@ -111,48 +143,37 @@
     <div class="gallery-track" id="gallery"></div>
   </section>
 
-  <!-- VENUE -->
-  <section class="section grey" id="venue">
-    <div class="wrap venue">
-      <div class="reveal">
-        <p class="eyebrow">05. Venue</p>
-        <h2 class="heading" data-bind="venueName"></h2>
-        <p data-bind="venueAddress"></p>
-        <p class="muted" data-bind="venueNotes"></p>
-        <a class="btn btn-dark" id="mapLink" target="_blank" rel="noopener">Open in maps</a>
-      </div>
-      <div class="venue-card reveal">
-        <img src="assets/img/logo-dark.png" alt="" width="120" height="120">
-        <p class="label spaced">Leading through</p>
-        <p class="display sm">Change</p>
-        <p class="muted" data-bind="dateLabel"></p>
-      </div>
-    </div>
-  </section>
-
   <!-- FAQ -->
   <section class="section paper" id="faq">
     <div class="wrap narrow">
       <p class="eyebrow">06. FAQ</p>
-      <h2 class="heading reveal">Good to know</h2>
+      <h2 class="heading split">Before you book</h2>
       <div id="faqList"></div>
     </div>
   </section>
 
-  <!-- REGISTER -->
+  <!-- FINAL CTA -->
   <section class="section dark register" id="register">
+    <div class="register-glow" aria-hidden="true"></div>
     <div class="wrap narrow center">
-      <img src="assets/img/logo-light.png" alt="" width="72" height="72">
-      <p class="label spaced gold">Leading through</p>
-      <h2 class="display md">Change</h2>
-      <p class="lead" data-bind="registerText"></p>
-      <a class="btn btn-gold" id="registerBtn" target="_blank" rel="noopener" data-bind="registerLabel">Register</a>
+      <img src="assets/img/logo-light.png" alt="" width="72" height="72" class="spin-in">
+      <p class="label spaced gold">Don't watch it happen</p>
+      <h2 class="display md">Lead it</h2>
+      <div class="countdown center-cd" data-countdown aria-live="off">
+        <div><span data-cd="d">00</span><small>Days</small></div>
+        <div><span data-cd="h">00</span><small>Hours</small></div>
+        <div><span data-cd="m">00</span><small>Min</small></div>
+        <div><span data-cd="s">00</span><small>Sec</small></div>
+      </div>
+      <p class="live-banner" data-live hidden></p>
+      <p class="register-meta"><span data-bind="dateLabel"></span> · <span data-bind="venueName"></span>, <span data-bind="city"></span></p>
+      <a class="btn btn-gold btn-lg btn-shine magnetic" href="#tickets">Get your ticket</a>
 
       <form class="notify" id="notifyForm">
-        <label for="notifyEmail" class="label">Or get updates by email</label>
+        <label for="notifyEmail" class="label">Not ready yet? Get a reminder before prices go up</label>
         <div class="notify-row">
           <input id="notifyEmail" name="email" type="email" required placeholder="you@company.com">
-          <button class="btn btn-ghost" type="submit">Notify me</button>
+          <button class="btn btn-ghost" type="submit">Remind me</button>
         </div>
         <p class="small muted" id="notifyMsg" aria-live="polite"></p>
       </form>
@@ -162,10 +183,19 @@
   <footer class="footer">
     <div class="wrap footer-row">
       <span class="label">Leading through change</span>
+      <span class="small muted"><span data-bind="venueAddress"></span> · <a id="mapLink" target="_blank" rel="noopener">Map</a></span>
       <span class="small muted" data-bind="footer"></span>
       <a class="small" data-bind="contactEmail" id="contactLink"></a>
     </div>
   </footer>
+
+  <!-- Sticky ticket bar -->
+  <div class="sticky-cta" id="stickyCta" aria-hidden="true">
+    <div class="sticky-inner">
+      <p><strong data-bind="stickyTitle"></strong> <span class="muted" data-eb></span></p>
+      <a href="#tickets" class="btn btn-gold btn-sm btn-shine" tabindex="-1">Get tickets</a>
+    </div>
+  </div>
 
   <!-- Speaker pop-up -->
   <dialog id="speakerDialog" class="dialog">
