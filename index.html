@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leading Through Change</title>
+  <meta name="description" content="Leading Through Change — a leadership conference on staying relevant when change is constant.">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <meta property="og:title" content="Leading Through Change">
+  <meta property="og:image" content="assets/img/hero.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Source+Sans+3:wght@300;400;600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- NAV -->
+  <header class="nav" id="nav">
+    <a class="brand" href="#top" aria-label="Leading Through Change home">
+      <img src="assets/img/logo-light.png" alt="" width="40" height="40">
+      <span class="label">Leading through change</span>
+    </a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#speakers">Speakers</a>
+      <a href="#agenda">Agenda</a>
+      <a href="#venue">Venue</a>
+      <a href="#faq">FAQ</a>
+      <a href="#register" class="btn btn-gold btn-sm" data-bind="registerLabel">Register</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="hero-img" role="img" aria-label="A lone figure standing on a giant clock face"></div>
+    <div class="hero-content">
+      <p class="label spaced">Leading through</p>
+      <h1 class="display">Change</h1>
+      <p class="hero-tag" data-bind="tagline"></p>
+      <p class="hero-meta"><span data-bind="dateLabel"></span> · <span data-bind="city"></span></p>
+
+      <div class="countdown" id="countdown" aria-live="polite">
+        <div><span data-cd="d">00</span><small>Days</small></div>
+        <div><span data-cd="h">00</span><small>Hours</small></div>
+        <div><span data-cd="m">00</span><small>Min</small></div>
+        <div><span data-cd="s">00</span><small>Sec</small></div>
+      </div>
+      <p class="live-banner" id="liveBanner" hidden></p>
+
+      <div class="hero-cta">
+        <a href="#register" class="btn btn-gold" data-bind="registerLabel">Register</a>
+        <a href="#agenda" class="btn btn-ghost">See the agenda</a>
+      </div>
+    </div>
+    <p class="hero-foot label" data-bind="heroFoot"></p>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section paper" id="about">
+    <div class="wrap">
+      <p class="eyebrow">01. About</p>
+      <h2 class="heading reveal" data-bind="aboutTitle"></h2>
+      <div class="about-grid">
+        <div class="about-text reveal" data-bind-html="aboutBody"></div>
+        <ul class="stats reveal" id="stats"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- THEMES -->
+  <section class="section grey" id="themes">
+    <div class="wrap">
+      <p class="eyebrow">02. Themes</p>
+      <h2 class="heading reveal">What we'll talk about</h2>
+      <div class="themes" id="themesGrid"></div>
+    </div>
+  </section>
+
+  <!-- SPEAKERS -->
+  <section class="section dark" id="speakers">
+    <div class="wrap">
+      <p class="eyebrow gold">03. Speakers</p>
+      <h2 class="heading reveal">Voices of change</h2>
+      <div class="speakers" id="speakersGrid"></div>
+    </div>
+  </section>
+
+  <!-- AGENDA -->
+  <section class="section paper" id="agenda">
+    <div class="wrap">
+      <p class="eyebrow">04. Agenda</p>
+      <h2 class="heading reveal">The programme</h2>
+
+      <div class="agenda-tools">
+        <div class="tabs" id="dayTabs" role="tablist"></div>
+        <div class="filters">
+          <select id="trackFilter" aria-label="Filter by track"><option value="">All tracks</option></select>
+          <input id="agendaSearch" type="search" placeholder="Search sessions or speakers" aria-label="Search agenda">
+        </div>
+      </div>
+      <ol class="agenda" id="agendaList"></ol>
+      <p class="muted small" id="agendaEmpty" hidden>No sessions match your filters.</p>
+    </div>
+  </section>
+
+  <!-- VISUALS -->
+  <section class="gallery" aria-label="Visual language">
+    <div class="gallery-track" id="gallery"></div>
+  </section>
+
+  <!-- VENUE -->
+  <section class="section grey" id="venue">
+    <div class="wrap venue">
+      <div class="reveal">
+        <p class="eyebrow">05. Venue</p>
+        <h2 class="heading" data-bind="venueName"></h2>
+        <p data-bind="venueAddress"></p>
+        <p class="muted" data-bind="venueNotes"></p>
+        <a class="btn btn-dark" id="mapLink" target="_blank" rel="noopener">Open in maps</a>
+      </div>
+      <div class="venue-card reveal">
+        <img src="assets/img/logo-dark.png" alt="" width="120" height="120">
+        <p class="label spaced">Leading through</p>
+        <p class="display sm">Change</p>
+        <p class="muted" data-bind="dateLabel"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section paper" id="faq">
+    <div class="wrap narrow">
+      <p class="eyebrow">06. FAQ</p>
+      <h2 class="heading reveal">Good to know</h2>
+      <div id="faqList"></div>
+    </div>
+  </section>
+
+  <!-- REGISTER -->
+  <section class="section dark register" id="register">
+    <div class="wrap narrow center">
+      <img src="assets/img/logo-light.png" alt="" width="72" height="72">
+      <p class="label spaced gold">Leading through</p>
+      <h2 class="display md">Change</h2>
+      <p class="lead" data-bind="registerText"></p>
+      <a class="btn btn-gold" id="registerBtn" target="_blank" rel="noopener" data-bind="registerLabel">Register</a>
+
+      <form class="notify" id="notifyForm">
+        <label for="notifyEmail" class="label">Or get updates by email</label>
+        <div class="notify-row">
+          <input id="notifyEmail" name="email" type="email" required placeholder="you@company.com">
+          <button class="btn btn-ghost" type="submit">Notify me</button>
+        </div>
+        <p class="small muted" id="notifyMsg" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="wrap footer-row">
+      <span class="label">Leading through change</span>
+      <span class="small muted" data-bind="footer"></span>
+      <a class="small" data-bind="contactEmail" id="contactLink"></a>
+    </div>
+  </footer>
+
+  <!-- Speaker pop-up -->
+  <dialog id="speakerDialog" class="dialog">
+    <button class="dialog-close" aria-label="Close">×</button>
+    <div id="speakerDialogBody"></div>
+  </dialog>
+
+  <noscript><p class="noscript">This site needs JavaScript to load its content.</p></noscript>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

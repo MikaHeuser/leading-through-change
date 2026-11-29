@@ -1,0 +1,54 @@
+{
+  "_help": "Main event details. Edit the values, keep the keys. Dates use YYYY-MM-DD, times use 24h HH:MM in the event's local time.",
+  "name": "Leading Through Change",
+  "tagline": "Learn how leaders, alumni and founders stay relevant when change is constant.",
+  "city": "Amsterdam",
+  "timezoneOffset": "+01:00",
+  "startDate": "2027-03-18",
+  "endDate": "2027-03-19",
+  "startTime": "09:00",
+  "endTime": "18:00",
+  "heroFoot": "When standing still is no option, meet what's next",
+
+  "aboutTitle": "The man who walks through time",
+  "aboutBody": [
+    "He does not wait for the clock. He steps out of it. Leading Through Change is a two-day conference for people who would rather shape what comes next than react to it.",
+    "Across keynotes, workshops and honest conversations, leaders, alumni and founders share what it really takes to stay relevant — in careers, in teams and in organisations that never stop moving."
+  ],
+  "stats": [
+    { "value": "2", "label": "Days" },
+    { "value": "20+", "label": "Speakers" },
+    { "value": "3", "label": "Tracks" },
+    { "value": "400", "label": "Attendees" }
+  ],
+
+  "themes": [
+    { "title": "Momentum", "text": "Turning uncertainty into forward motion.", "image": "assets/img/visual-1.jpg" },
+    { "title": "Risk", "text": "Seeing what's beneath the surface before it surfaces.", "image": "assets/img/visual-2.jpg" },
+    { "title": "Direction", "text": "Choosing a path when every arrow points somewhere else.", "image": "assets/img/visual-3.jpg" },
+    { "title": "Voice", "text": "Leading the conversation instead of following it.", "image": "assets/img/visual-6.jpg" }
+  ],
+
+  "gallery": [
+    "assets/img/visual-1.jpg", "assets/img/visual-2.jpg", "assets/img/visual-3.jpg", "assets/img/visual-4.jpg",
+    "assets/img/visual-5.jpg", "assets/img/visual-6.jpg", "assets/img/visual-7.jpg", "assets/img/visual-8.jpg"
+  ],
+
+  "venue": {
+    "name": "Venue to be confirmed",
+    "address": "Amsterdam, the Netherlands",
+    "notes": "Full address, travel and accessibility details will follow.",
+    "mapUrl": "https://www.openstreetmap.org/search?query=Amsterdam"
+  },
+
+  "registration": {
+    "label": "Register",
+    "url": "#",
+    "text": "Seats are limited. Secure your place and be part of the conversation.",
+    "notifyEndpoint": "",
+    "_notifyHelp": "Optional: paste a Formspree (formspree.io) form URL here to collect emails. Leave empty to fall back to an email link to contactEmail."
+  },
+
+  "contactEmail": "hello@example.com",
+  "footer": "© 2027 Leading Through Change"
+}

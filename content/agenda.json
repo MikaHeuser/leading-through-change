@@ -1,0 +1,31 @@
+{
+  "_help": "Each day has a date and sessions. 'speakers' lists ids from speakers.json. 'track' powers the filter. Times are local to the event.",
+  "days": [
+    {
+      "label": "Day 1",
+      "date": "2027-03-18",
+      "sessions": [
+        { "start": "08:30", "end": "09:15", "title": "Registration & coffee", "track": "General", "speakers": [] },
+        { "start": "09:15", "end": "10:00", "title": "Opening keynote: Stepping out of the clock", "description": "Why the leaders who last are the ones who stop waiting.", "track": "Keynote", "speakers": ["a-devries"] },
+        { "start": "10:15", "end": "11:15", "title": "Founders under pressure", "description": "A candid panel on pivots, failure and staying the course.", "track": "Founders", "speakers": ["m-okafor", "l-chen"] },
+        { "start": "11:30", "end": "12:30", "title": "Workshop: Leading teams through uncertainty", "track": "Leadership", "speakers": ["s-laurent"] },
+        { "start": "12:30", "end": "13:30", "title": "Lunch", "track": "General", "speakers": [] },
+        { "start": "13:30", "end": "14:30", "title": "Alumni stories: Careers that reinvent", "track": "Alumni", "speakers": ["j-bakker"] },
+        { "start": "14:45", "end": "15:45", "title": "Think bigger: Strategy when the map changes", "track": "Leadership", "speakers": ["l-chen"] },
+        { "start": "16:00", "end": "17:00", "title": "Closing conversation", "track": "Keynote", "speakers": ["d-hassan", "a-devries"] },
+        { "start": "17:00", "end": "18:30", "title": "Drinks & networking", "track": "General", "speakers": [] }
+      ]
+    },
+    {
+      "label": "Day 2",
+      "date": "2027-03-19",
+      "sessions": [
+        { "start": "09:00", "end": "09:45", "title": "Keynote: The voice in the room", "track": "Keynote", "speakers": ["d-hassan"] },
+        { "start": "10:00", "end": "11:30", "title": "Workshop: Personal change roadmap", "track": "Leadership", "speakers": ["s-laurent", "d-hassan"] },
+        { "start": "11:45", "end": "12:45", "title": "Alumni & founders roundtable", "track": "Alumni", "speakers": ["j-bakker", "m-okafor"] },
+        { "start": "12:45", "end": "13:45", "title": "Lunch", "track": "General", "speakers": [] },
+        { "start": "13:45", "end": "15:00", "title": "What's next: closing keynote", "track": "Keynote", "speakers": ["a-devries"] }
+      ]
+    }
+  ]
+}

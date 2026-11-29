@@ -1,0 +1,9 @@
+[
+  { "_help": "One object per speaker. 'id' is used in agenda.json. 'photo' is optional (put files in assets/img/speakers/). Delete this help object if you like." },
+  { "id": "a-devries", "name": "Anna de Vries", "role": "Chief Executive", "org": "Placeholder Co.", "photo": "", "bio": "Placeholder bio — replace with the speaker's real biography. Two or three sentences work best." },
+  { "id": "m-okafor", "name": "Michael Okafor", "role": "Founder", "org": "Placeholder Ventures", "photo": "", "bio": "Placeholder bio — replace with the speaker's real biography." },
+  { "id": "s-laurent", "name": "Sophie Laurent", "role": "Head of People", "org": "Placeholder Group", "photo": "", "bio": "Placeholder bio — replace with the speaker's real biography." },
+  { "id": "j-bakker", "name": "Jeroen Bakker", "role": "Alumni Lead", "org": "Placeholder University", "photo": "", "bio": "Placeholder bio — replace with the speaker's real biography." },
+  { "id": "l-chen", "name": "Lena Chen", "role": "Strategy Director", "org": "Placeholder Partners", "photo": "", "bio": "Placeholder bio — replace with the speaker's real biography." },
+  { "id": "d-hassan", "name": "David Hassan", "role": "Author & Coach", "org": "Independent", "photo": "", "bio": "Placeholder bio — replace with the speaker's real biography." }
+]
