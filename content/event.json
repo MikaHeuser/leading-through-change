@@ -1,74 +1,85 @@
 {
-  "_help": "Main event details. Edit the values, keep the keys. Dates use YYYY-MM-DD, times use 24h HH:MM in the event's local time.",
+  "_help": "Main event details. Edit the values, keep the keys. Dates use YYYY-MM-DD, times use 24h HH:MM in the event's local time. Content follows the team working plan (Google Doc, Nov-Dec 2026). PLACEHOLDERS still to confirm: the date and times, the exact rooms, ticket prices and round dates, and the contact email.",
   "name": "Leading Through Change",
-  "tagline": "Two days with leaders, alumni and founders who stay relevant when change is constant.",
+  "tagline": "Leaders, alumni and founders who stay relevant when change is constant.",
   "rotatingWords": ["leading", "deciding", "moving", "shaping what's next"],
-  "city": "Amsterdam",
+  "city": "Breukelen",
   "timezoneOffset": "+01:00",
   "startDate": "2027-03-18",
-  "endDate": "2027-03-19",
-  "startTime": "09:00",
-  "endTime": "18:00",
-  "ticker": ["Get your ticket", "18–19 March 2027", "Amsterdam", "20+ speakers", "Early bird now open"],
+  "endDate": "2027-03-18",
+  "startTime": "12:30",
+  "endTime": "21:00",
+  "ticker": ["Big Fish keynotes", "Live Shark Tank", "10 Alumni Insights", "Market stalls", "Stay for the drinks", "Nyenrode, Breukelen"],
 
-  "aboutTitle": "Two days that change how you lead",
+  "aboutTitle": "Change is constant. Learn how leaders handle it, face to face.",
   "reasons": [
-    { "title": "Leave with a plan", "text": "Not just inspiration. Every workshop ends with something you'll use on Monday morning." },
-    { "title": "Meet your next ally", "text": "400 leaders, alumni and founders in one room, with time set aside to actually talk." },
-    { "title": "Hear it unfiltered", "text": "Honest stories about pivots, failure and staying the course, from people who've lived them." }
+    { "title": "Real stories, not slides", "text": "Leaders share the real decisions, mistakes and lessons behind a big change. Alumni stay to answer your questions." },
+    { "title": "Watch the Shark Tank live", "text": "Three to four startups pitch to a panel of investors and business leaders. Who survives the tank?" },
+    { "title": "Stay for the end", "text": "Market stalls, food trucks and drinks after the talks. Your next contact is in the room." }
   ],
   "stats": [
-    { "value": "2", "label": "Days" },
-    { "value": "20+", "label": "Speakers" },
-    { "value": "3", "label": "Tracks" },
-    { "value": "400", "label": "Seats" }
+        { "value": "3", "label": "Big Fish keynotes" },
+    { "value": "10", "label": "Alumni Insights" },
+    { "value": "4", "label": "Shark Tank jurors" },
+    { "value": "280", "label": "Guests" }
   ],
 
+  "_themesHelp": "The four parts of the day, shown in 'The day' section.",
   "themes": [
-    { "title": "Momentum", "text": "Turning uncertainty into forward motion.", "image": "assets/img/visual-1.jpg" },
-    { "title": "Risk", "text": "Seeing what's beneath the surface before it surfaces.", "image": "assets/img/visual-2.jpg" },
-    { "title": "Direction", "text": "Choosing a path when every arrow points somewhere else.", "image": "assets/img/visual-3.jpg" },
-    { "title": "Voice", "text": "Leading the conversation instead of following it.", "image": "assets/img/visual-6.jpg" }
+    { "title": "Big Fish keynotes", "text": "Three leaders on the moment they had to change course, and what they did next.", "image": "assets/img/visual-6.webp" },
+    { "title": "10 Alumni Insights", "text": "Ten Nyenrode alumni, ten short stories about leading through change.", "image": "assets/img/visual-5.webp" },
+    { "title": "Shark Tank", "text": "Three to four startups pitch live to an experienced jury.", "image": "assets/img/visual-2.webp" },
+    { "title": "Stay and connect", "text": "Market stalls from startups and alumni companies, food trucks and drinks.", "image": "assets/img/visual-3.webp" }
+  ],
+
+  "speakersNote": "Three Big Fish speakers, a Shark Tank jury and ten alumni. We reveal the names as they confirm.",
+
+  "_involveHelp": "Calls for startups, companies and alumni. Each button opens an email to contactEmail with 'subject'.",
+  "involve": [
+    { "who": "Startups", "title": "Pitch in the Shark Tank", "text": "Five minutes on stage in front of a panel of investors and business leaders. Applications open soon.", "cta": "Apply to pitch", "subject": "Shark Tank application" },
+    { "who": "Companies", "title": "Book a market stall or partner with us", "text": "Meet about 280 Nyenrode students and alumni in person. Your stall, your audience.", "cta": "Ask about partnering", "subject": "Market stall / partnership" },
+    { "who": "Alumni", "title": "Share your Alumni Insight", "text": "Your story about handling change is exactly what our students need to hear. Come back to Breukelen and meet the next generation.", "cta": "Get in touch", "subject": "Alumni Insights" }
   ],
 
   "gallery": [
-    "assets/img/visual-1.jpg", "assets/img/visual-2.jpg", "assets/img/visual-3.jpg", "assets/img/visual-4.jpg",
-    "assets/img/visual-5.jpg", "assets/img/visual-6.jpg", "assets/img/visual-7.jpg", "assets/img/visual-8.jpg"
+    "assets/img/visual-4.webp", "assets/img/visual-6.webp", "assets/img/visual-3.webp", "assets/img/visual-7.webp",
+    "assets/img/visual-1.webp", "assets/img/visual-5.webp", "assets/img/visual-2.webp"
   ],
 
   "venue": {
-    "name": "Venue to be confirmed",
-    "address": "Amsterdam, the Netherlands",
-    "notes": "Full address, travel and accessibility details will follow.",
-    "mapUrl": "https://www.openstreetmap.org/search?query=Amsterdam"
+    "name": "Nyenrode Business University",
+    "address": "Straatweg 25, Breukelen",
+    "notes": "Exact rooms, travel and accessibility details will follow.",
+    "mapUrl": "https://www.openstreetmap.org/search?query=Nyenrode%20Business%20University%20Breukelen"
   },
 
   "tickets": {
-    "_help": "PLACEHOLDER prices and numbers: replace before sharing the site. 'url' is the checkout link for each ticket (leave '#' until you have one). 'earlyBirdEnds' drives the early-bird countdown. Set 'showSeats' to false to hide the seats-left bar, and keep 'sold' up to date if you show it.",
+    "_help": "Ticket sales run in rounds: early bird first, then regular. Prices are not decided yet: while 'price' has no number the site shows it as text (e.g. 'Soon') and the hero shows 'pricePending'. Fill in numbers (e.g. \"15\") once they are set. 'earlyBirdEnds' (YYYY-MM-DDTHH:MM) shows the early-bird countdown; leave it empty until the date is set. 'url' is the checkout link per ticket.",
     "currency": "€",
-    "earlyBirdEnds": "2027-01-31T23:59",
-    "showSeats": true,
-    "capacity": 400,
+    "pricePending": "Early bird opens first",
+    "earlyBirdEnds": "",
+    "showSeats": false,
+    "capacity": 280,
     "sold": 0,
-    "note": "Prices include VAT. Tickets are personal and can be transferred to a colleague.",
+    "note": "Tickets go on sale in rounds. The early bird comes first, it is the cheapest and it is limited.",
     "tiers": [
-      { "name": "Early bird", "price": "249", "was": "349", "per": "per person", "badge": "Best value", "featured": true, "earlyBird": true,
-        "perks": ["Both days, every session", "All workshops (first come, first served)", "Lunch, coffee and networking drinks", "Session recordings afterwards"], "url": "#" },
-      { "name": "Regular", "price": "349", "per": "per person",
-        "perks": ["Both days, every session", "All workshops (first come, first served)", "Lunch, coffee and networking drinks"], "url": "#" },
-      { "name": "Team of 5", "price": "1,245", "per": "for five people",
-        "perks": ["Everything in Early bird, for five", "Reserved seating together", "One invoice for your team"], "url": "#" }
+      { "name": "Early bird", "price": "Soon", "per": "Limited · first come, first served", "badge": "Best price", "featured": true,
+        "perks": ["The full programme: keynotes, Alumni Insights and the Shark Tank", "Market stalls and networking", "Food trucks and drinks at the end", "The lowest price we offer"], "cta": "Remind me", "url": "#register" },
+      { "name": "Regular", "price": "Soon", "per": "After the early bird",
+        "perks": ["The full programme: keynotes, Alumni Insights and the Shark Tank", "Market stalls and networking", "Food trucks and drinks at the end"], "cta": "Remind me", "url": "#register" },
+      { "name": "Group ticket", "price": "Soon", "per": "For committees and year groups",
+        "perks": ["Everything in a regular ticket", "One booking for your whole group", "Come together, stay together"], "cta": "Remind me", "url": "#register" }
     ]
   },
 
   "registration": {
     "label": "Get your ticket",
     "url": "#",
-    "text": "Seats are limited and the early-bird price won't last. Pick your ticket and be in the room when it happens.",
+    "text": "The early bird goes first and it is limited. Leave your email and we'll tell you the moment tickets go on sale.",
     "notifyEndpoint": "",
     "_notifyHelp": "Optional: paste a Formspree (formspree.io) form URL here to collect emails. Leave empty to fall back to an email link to contactEmail."
   },
 
   "contactEmail": "hello@example.com",
-  "footer": "© 2027 Leading Through Change"
+  "footer": "© 2027 Leading Through Change · A Nyenrode student initiative"
 }

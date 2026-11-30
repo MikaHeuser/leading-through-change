@@ -1,30 +1,20 @@
 {
-  "_help": "Each day has a date and sessions. 'speakers' lists ids from speakers.json. 'track' powers the filter. Times are local to the event.",
+  "_help": "Each day has a date and sessions. 'speakers' lists ids from speakers.json. 'track' powers the filter. Times are local to the event. The ORDER follows the team plan; the TIMES are placeholders until the programme team sets them.",
   "days": [
     {
-      "label": "Day 1",
+      "label": "The day",
       "date": "2027-03-18",
       "sessions": [
-        { "start": "08:30", "end": "09:15", "title": "Registration & coffee", "track": "General", "speakers": [] },
-        { "start": "09:15", "end": "10:00", "title": "Opening keynote: Stepping out of the clock", "description": "Why the leaders who last are the ones who stop waiting.", "track": "Keynote", "speakers": ["a-devries"] },
-        { "start": "10:15", "end": "11:15", "title": "Founders under pressure", "description": "A candid panel on pivots, failure and staying the course.", "track": "Founders", "speakers": ["m-okafor", "l-chen"] },
-        { "start": "11:30", "end": "12:30", "title": "Workshop: Leading teams through uncertainty", "track": "Leadership", "speakers": ["s-laurent"] },
-        { "start": "12:30", "end": "13:30", "title": "Lunch", "track": "General", "speakers": [] },
-        { "start": "13:30", "end": "14:30", "title": "Alumni stories: Careers that reinvent", "track": "Alumni", "speakers": ["j-bakker"] },
-        { "start": "14:45", "end": "15:45", "title": "Think bigger: Strategy when the map changes", "track": "Leadership", "speakers": ["l-chen"] },
-        { "start": "16:00", "end": "17:00", "title": "Closing conversation", "track": "Keynote", "speakers": ["d-hassan", "a-devries"] },
-        { "start": "17:00", "end": "18:30", "title": "Drinks & networking", "track": "General", "speakers": [] }
-      ]
-    },
-    {
-      "label": "Day 2",
-      "date": "2027-03-19",
-      "sessions": [
-        { "start": "09:00", "end": "09:45", "title": "Keynote: The voice in the room", "track": "Keynote", "speakers": ["d-hassan"] },
-        { "start": "10:00", "end": "11:30", "title": "Workshop: Personal change roadmap", "track": "Leadership", "speakers": ["s-laurent", "d-hassan"] },
-        { "start": "11:45", "end": "12:45", "title": "Alumni & founders roundtable", "track": "Alumni", "speakers": ["j-bakker", "m-okafor"] },
-        { "start": "12:45", "end": "13:45", "title": "Lunch", "track": "General", "speakers": [] },
-        { "start": "13:45", "end": "15:00", "title": "What's next: closing keynote", "track": "Keynote", "speakers": ["a-devries"] }
+        { "start": "12:30", "end": "13:15", "title": "Arrival, networking & market stalls", "description": "Grab a drink, visit the startup and alumni stalls, and meet the other guests.", "track": "Networking", "speakers": [] },
+        { "start": "13:15", "end": "13:30", "title": "Opening", "description": "Why this conference, and why change is the theme.", "track": "General", "speakers": [] },
+        { "start": "13:30", "end": "14:15", "title": "Big Fish keynote", "description": "A leader on how they dealt with major change or disruption.", "track": "Keynote", "speakers": ["keynote-1"] },
+        { "start": "14:15", "end": "15:00", "title": "Big Fish keynote", "description": "The real decisions, mistakes and lessons behind a big change.", "track": "Keynote", "speakers": ["keynote-2"] },
+        { "start": "15:00", "end": "15:45", "title": "10 Alumni Insights", "description": "Ten Nyenrode alumni, ten short stories about leading through change.", "track": "Alumni", "speakers": ["alumni"] },
+        { "start": "15:45", "end": "16:30", "title": "Break & market stalls", "description": "Sandwiches outside, and time to visit the stalls.", "track": "Networking", "speakers": [] },
+        { "start": "16:30", "end": "17:30", "title": "Shark Tank", "description": "Three to four startups pitch live to an experienced jury.", "track": "Shark Tank", "speakers": ["jury"] },
+        { "start": "17:30", "end": "18:15", "title": "Big Fish keynote", "description": "A different perspective on leadership and the challenges ahead.", "track": "Keynote", "speakers": ["keynote-3"] },
+        { "start": "18:15", "end": "18:30", "title": "Closing", "track": "General", "speakers": [] },
+        { "start": "18:30", "end": "21:00", "title": "Food trucks, drinks & networking", "description": "Stay for the end: food trucks, drinks and the market stalls.", "track": "Networking", "speakers": [] }
       ]
     }
   ]

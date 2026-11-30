@@ -1,7 +1,11 @@
 [
-  { "q": "Who is this conference for?", "a": "Leaders, alumni, founders and anyone responsible for guiding people through change." },
-  { "q": "What does a ticket include?", "a": "Access to all keynotes, panels and workshops, lunch and refreshments on both days, and the networking drinks." },
-  { "q": "Can I attend just one day?", "a": "Placeholder answer — update with your ticketing policy." },
-  { "q": "Is the venue accessible?", "a": "Placeholder answer — add accessibility details once the venue is confirmed." },
+  { "q": "Who is this conference for?", "a": "Nyenrode students and alumni, young entrepreneurs, young professionals and anyone in the startup scene who wants to learn how leaders stay relevant when everything changes." },
+  { "q": "What happens during the day?", "a": "Three Big Fish keynotes, 10 Alumni Insights and a live Shark Tank where startups pitch to a jury. Before, between and after the talks there are market stalls, and the day ends with food trucks, drinks and networking." },
+  { "q": "When can I buy a ticket?", "a": "Tickets go on sale in rounds: the early bird first, then regular tickets while seats last. Leave your email at the bottom of this page and we'll tell you when sales open." },
+  { "q": "How do I get the early bird?", "a": "The early bird is the cheapest ticket and there are only a limited number. Leave your email at the bottom of this page so you hear it the moment sales open." },
+  { "q": "Can my committee or year group come together?", "a": "Yes. There will be a group ticket for committees and year groups, so you can book once for everyone." },
+  { "q": "My startup wants to pitch. How does that work?", "a": "Three to four startups pitch live to a jury of investors and business leaders. Applications open soon: email us and we'll send you the form as soon as it's live." },
+  { "q": "Can my company get a market stall?", "a": "Yes. Startups, alumni companies and recruiters can book a stall or partner with us. Email us and we'll send the options." },
+  { "q": "Where is it?", "a": "At Nyenrode Business University in Breukelen. The exact rooms, travel and accessibility details follow before ticket sales." },
   { "q": "Who do I contact with questions?", "a": "Email us at the address in the footer and we'll get back to you." }
 ]

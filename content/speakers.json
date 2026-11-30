@@ -1,9 +1,8 @@
 [
-  { "_help": "One object per speaker. 'id' is used in agenda.json. 'photo' is optional (put files in assets/img/speakers/). Delete this help object if you like." },
-  { "id": "a-devries", "name": "Anna de Vries", "role": "Chief Executive", "org": "Placeholder Co.", "photo": "", "bio": "Placeholder bio — replace with the speaker's real biography. Two or three sentences work best." },
-  { "id": "m-okafor", "name": "Michael Okafor", "role": "Founder", "org": "Placeholder Ventures", "photo": "", "bio": "Placeholder bio — replace with the speaker's real biography." },
-  { "id": "s-laurent", "name": "Sophie Laurent", "role": "Head of People", "org": "Placeholder Group", "photo": "", "bio": "Placeholder bio — replace with the speaker's real biography." },
-  { "id": "j-bakker", "name": "Jeroen Bakker", "role": "Alumni Lead", "org": "Placeholder University", "photo": "", "bio": "Placeholder bio — replace with the speaker's real biography." },
-  { "id": "l-chen", "name": "Lena Chen", "role": "Strategy Director", "org": "Placeholder Partners", "photo": "", "bio": "Placeholder bio — replace with the speaker's real biography." },
-  { "id": "d-hassan", "name": "David Hassan", "role": "Author & Coach", "org": "Independent", "photo": "", "bio": "Placeholder bio — replace with the speaker's real biography." }
+  { "_help": "One object per speaker. 'id' is used in agenda.json. 'photo' is optional (put files in assets/img/speakers/). 'mark' replaces the initials when there is no photo (handy for 'to be announced' slots). No names are published until a speaker has confirmed: replace a slot with the real name, role, org and bio once they say yes." },
+  { "id": "keynote-1", "name": "Big Fish keynote", "role": "Keynote speaker", "org": "Revealed soon", "mark": "01", "bio": "A leader who has steered an organisation through major change or disruption, and shares the real decisions behind it. Name announced once confirmed." },
+  { "id": "keynote-2", "name": "Big Fish keynote", "role": "Keynote speaker", "org": "Revealed soon", "mark": "02", "bio": "A second Big Fish keynote on leading through change. Name announced once confirmed." },
+  { "id": "keynote-3", "name": "Big Fish keynote", "role": "Keynote speaker", "org": "Revealed soon", "mark": "03", "bio": "The third keynote brings a different perspective on leadership and the challenges ahead. Name announced once confirmed." },
+  { "id": "jury", "name": "Shark Tank jury", "role": "Investors & business leaders", "org": "Revealed soon", "mark": "04", "bio": "A panel of four investors and business leaders judges the startups that pitch in the Shark Tank. The jury is revealed before the event." },
+  { "id": "alumni", "name": "10 Alumni Insights", "role": "Nyenrode alumni", "org": "Revealed soon", "mark": "10", "bio": "Ten Nyenrode alumni each share a short, honest story about leading through change, from taking over a family business to entering a new market." }
 ]
