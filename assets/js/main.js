@@ -59,6 +59,7 @@
     renderTickets();
     renderAgenda();
     renderGallery();
+    renderInvolve();
     renderFaq();
     setupNotify();
     splitHeadings();
@@ -78,9 +79,13 @@
       : `${s.toLocaleDateString("en-GB", { day: "numeric", month: "long" })} – ${fmt(e)}`;
   }
 
+  // Prices may be text ("Soon") until the team sets them: only numeric prices get a currency sign
+  const hasPrice = p => /\d/.test(String(p ?? ""));
+  const money = p => hasPrice(p) ? `${T.currency || "€"}${p}` : String(p ?? "");
   const lowestTier = () => (T.tiers || []).reduce((lo, t) => {
+    if (!hasPrice(t.price) || !/person/i.test(t.per || "person")) return lo;
     const n = parseFloat(String(t.price).replace(/[^\d.]/g, ""));
-    return (!lo || n < lo.n) && /person/i.test(t.per || "person") ? { n, t } : lo;
+    return !lo || n < lo.n ? { n, t } : lo;
   }, null);
 
   function bindText() {
@@ -93,8 +98,9 @@
       venueAddress: E.venue?.address,
       registerText: E.registration?.text,
       ticketNote: T.note,
-      fromPrice: lo ? `${T.currency || "€"}${lo.t.price}` : "",
-      stickyTitle: lo ? `${lo.t.name} · ${T.currency || "€"}${lo.t.price}` : (E.registration?.label || "Tickets"),
+      fromPrice: lo ? money(lo.t.price) : "",
+      stickyTitle: lo ? `${lo.t.name} · ${money(lo.t.price)}` : `${E.name} · ${dateLabel()}`,
+      speakersNote: E.speakersNote,
       footer: E.footer,
       contactEmail: E.contactEmail
     };
@@ -102,6 +108,10 @@
     document.title = `${E.name}: get your ticket`;
     const c = $("#contactLink"); if (E.contactEmail) c.href = `mailto:${E.contactEmail}`;
     const m = $("#mapLink"); if (E.venue?.mapUrl) m.href = E.venue.mapUrl; else m.hidden = true;
+    if (!lo) { // no prices yet: say what comes first instead of "From €…"
+      const hp = $(".hero-price");
+      if (hp) hp.innerHTML = `${esc(T.pricePending || "Tickets on sale soon")}<span class="eb" data-eb></span>`;
+    }
 
     // Seats-left bar: only shown when the team fills in real numbers
     if (T.showSeats && T.capacity && T.sold > 0) {
@@ -131,36 +141,21 @@
       `<li class="reveal" style="--i:${i}"><strong data-count="${esc(s.value)}">${esc(s.value)}</strong><span>${esc(s.label)}</span></li>`).join("");
   }
 
-  /* ---------- Themes: expanding panels ---------- */
+  /* ---------- Themes: an illustration per theme ---------- */
   function renderThemes() {
-    const grid = $("#themesGrid");
-    grid.innerHTML = (E.themes || []).map((t, i) => `
-      <button class="panel reveal${i === 0 ? " active" : ""}" style="--i:${i}" aria-expanded="${i === 0}">
-        <img src="${esc(t.image)}" alt="" loading="lazy">
-        <div class="p-body">
-          <span class="p-num">${String(i + 1).padStart(2, "0")}</span>
-          <h3>${esc(t.title)}</h3><p>${esc(t.text)}</p>
-        </div>
-      </button>`).join("");
-    const panels = $$(".panel", grid);
-    const activate = p => panels.forEach(x => { x.classList.toggle("active", x === p); x.setAttribute("aria-expanded", x === p); });
-    panels.forEach(p => {
-      p.addEventListener("click", () => activate(p));
-      if (finePointer) p.addEventListener("mouseenter", () => activate(p));
-    });
-    // Auto-cycle until the visitor interacts
-    if (!reduced) {
-      let i = 0, timer = setInterval(() => { i = (i + 1) % panels.length; activate(panels[i]); }, 3800);
-      grid.addEventListener("pointerenter", () => clearInterval(timer), { once: true });
-      grid.addEventListener("focusin", () => clearInterval(timer), { once: true });
-    }
+    $("#themesGrid").innerHTML = (E.themes || []).map((t, i) => `
+      <article class="theme reveal" style="--i:${i}">
+        <div class="theme-art"><img src="${esc(t.image)}" alt="" loading="lazy"></div>
+        <span class="theme-num">${String(i + 1).padStart(2, "0")}</span>
+        <h3>${esc(t.title)}</h3><p>${esc(t.text)}</p>
+      </article>`).join("");
   }
 
   /* ---------- Speakers ---------- */
   const initials = n => n.split(/\s+/).map(w => w[0]).filter(Boolean).slice(0, 2).join("").toUpperCase();
   const avatar = sp => sp.photo
     ? `<img src="${esc(sp.photo)}" alt="${esc(sp.name)}" loading="lazy">`
-    : `<span class="initials">${esc(initials(sp.name))}</span>`;
+    : `<span class="initials">${esc(sp.mark || initials(sp.name))}</span>`;
 
   function renderSpeakers() {
     const total = (E.stats || []).find(s => /speaker/i.test(s.label));
@@ -200,7 +195,7 @@
           <h3>${esc(sp.name)}</h3>
           <p>${esc(sp.bio || "")}</p>
           ${talks.length ? `<p class="label" style="margin-top:1.5em">Sessions</p><ul>${talks.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
-          <a href="#tickets" class="btn btn-gold btn-sm" data-close>See ${esc(sp.name.split(" ")[0])} live: get tickets</a>
+          <a href="#tickets" class="btn btn-dark btn-sm" data-close>${sp.mark ? "Get tickets" : `See ${esc(sp.name.split(" ")[0])} live: get tickets`}</a>
         </div>
       </div>`;
     $("#speakerDialog").showModal();
@@ -208,7 +203,6 @@
 
   /* ---------- Tickets ---------- */
   function renderTickets() {
-    const cur = T.currency || "€";
     $("#ticketGrid").innerHTML = (T.tiers || []).map((t, i) => {
       const href = ticketHref(t.url || E.registration?.url);
       const ext = isExternal(t.url || E.registration?.url);
@@ -217,11 +211,11 @@
         <span class="glare"></span>
         ${t.badge ? `<span class="badge">${esc(t.badge)}</span>` : ""}
         <p class="t-name">${esc(t.name)}</p>
-        <div class="t-price"><strong>${esc(cur)}${esc(t.price)}</strong>${t.was ? `<s>${esc(cur)}${esc(t.was)}</s>` : ""}</div>
+        <div class="t-price"><strong>${esc(money(t.price))}</strong>${t.was ? `<s>${esc(money(t.was))}</s>` : ""}</div>
         <p class="t-per">${esc(t.per || "")}</p>
         ${t.earlyBird ? `<p class="t-eb" data-eb></p>` : ""}
         <ul>${(t.perks || []).map(p => `<li>${esc(p)}</li>`).join("")}</ul>
-        <a class="btn ${t.featured ? "btn-gold btn-shine" : ""} magnetic" href="${esc(href)}"${ext ? ' target="_blank" rel="noopener"' : ""}>Get ${esc(t.name)}</a>
+        <a class="btn ${t.featured ? "btn-dark" : "btn-outline"} magnetic" href="${esc(href)}"${ext ? ' target="_blank" rel="noopener"' : ""}>${esc(t.cta || "Get " + t.name)}</a>
       </article>`;
     }).join("");
   }
@@ -359,35 +353,32 @@
       } else if (eb) ebText = "Early bird has ended";
       $$("[data-eb]").forEach(el => { if (el.textContent !== ebText) el.textContent = ebText; });
 
-      drawClockHands(t);
       if (t.getMinutes() !== lastMinute) { lastMinute = t.getMinutes(); drawSessions(); }
     };
 
-    // Build clock ticks once
-    const ticks = $("#clockTicks");
-    ticks.innerHTML = Array.from({ length: 60 }, (_, i) => {
-      const major = i % 5 === 0, a = i * 6 * Math.PI / 180, r1 = major ? 84 : 89, r2 = 93;
-      return `<line class="tick${major ? " major" : ""}" x1="${(Math.sin(a) * r1).toFixed(2)}" y1="${(-Math.cos(a) * r1).toFixed(2)}" x2="${(Math.sin(a) * r2).toFixed(2)}" y2="${(-Math.cos(a) * r2).toFixed(2)}"/>`;
-    }).join("");
-
     tick();
     setInterval(tick, 1000);
-  }
-
-  let secTurns = 0, lastSec = -1;
-  function drawClockHands(t) {
-    const s = t.getSeconds(), m = t.getMinutes() + s / 60, h = (t.getHours() % 12) + m / 60;
-    if (lastSec !== -1 && s < lastSec) secTurns++;   // keep rotating forward past 59 → 0
-    lastSec = s;
-    $("#handS").style.transform = `rotate(${(secTurns * 360) + s * 6}deg)`;
-    $("#handM").style.transform = `rotate(${m * 6}deg)`;
-    $("#handH").style.transform = `rotate(${h * 30}deg)`;
   }
 
   /* ---------- Gallery ---------- */
   function renderGallery() {
     const imgs = E.gallery || [];
     $("#gallery").innerHTML = [...imgs, ...imgs].map(src => `<img src="${esc(src)}" alt="" loading="lazy">`).join("");
+  }
+
+  /* ---------- Get involved: startups, companies, alumni ---------- */
+  function renderInvolve() {
+    const box = $("#involveList"); if (!box) return;
+    box.innerHTML = (E.involve || []).map((v, i) => {
+      const href = E.contactEmail ? `mailto:${E.contactEmail}?subject=${encodeURIComponent(`${E.name}: ${v.subject || v.title}`)}` : "#register";
+      return `
+      <article class="involve reveal" style="--i:${i}">
+        <p class="label gold">${esc(v.who)}</p>
+        <h3>${esc(v.title)}</h3>
+        <p>${esc(v.text)}</p>
+        <a class="involve-link" href="${esc(href)}">${esc(v.cta || "Get in touch")} <span class="arrow">→</span></a>
+      </article>`;
+    }).join("");
   }
 
   /* ---------- FAQ ---------- */
@@ -405,16 +396,16 @@
       if (r.notifyEndpoint) {
         try {
           const res = await fetch(r.notifyEndpoint, { method: "POST", headers: { Accept: "application/json" }, body: new FormData(e.target) });
-          msg.textContent = res.ok ? "Thanks. We'll remind you before prices go up." : "Something went wrong. Please try again.";
+          msg.textContent = res.ok ? "Thanks. We'll let you know when tickets go on sale." : "Something went wrong. Please try again.";
           if (res.ok) e.target.reset();
         } catch { msg.textContent = "Something went wrong. Please try again."; }
       } else {
-        location.href = `mailto:${E.contactEmail}?subject=${encodeURIComponent("Remind me: " + E.name)}&body=${encodeURIComponent("Please remind " + email + " before ticket prices go up.")}`;
+        location.href = `mailto:${E.contactEmail}?subject=${encodeURIComponent("Remind me: " + E.name)}&body=${encodeURIComponent("Please let " + email + " know when tickets go on sale.")}`;
       }
     });
   }
 
-  /* ---------- Heading word split + hero letters ---------- */
+  /* ---------- Heading word split ---------- */
   function splitHeadings() {
     $$(".split").forEach(h => {
       const words = h.textContent.trim().split(/\s+/);
@@ -422,8 +413,6 @@
       h.innerHTML = words.map((w, i) => `<span class="w" aria-hidden="true"><span style="--i:${i}">${esc(w)}</span></span>`).join(" ");
       h.classList.add("reveal-split");
     });
-    const title = $("#heroTitle");
-    title.innerHTML = [...title.textContent.trim()].map((c, i) => `<span class="ch" aria-hidden="true" style="--i:${i}">${esc(c)}</span>`).join("");
   }
 
   /* ---------- Reveal + counters ---------- */
@@ -454,16 +443,35 @@
   /* ---------- Motion effects ---------- */
   function setupEffects() {
     rotator();
-    if (reduced) return;
-    goldDust();
-    if (!finePointer) return;
+    if (reduced || !finePointer) return;
 
-    // Hero parallax: image and clock drift against the cursor
-    const hero = $(".hero"), img = $("#heroImg"), clock = $("#clock");
+    // Hero parallax: the two illustrations drift against the cursor at different depths
+    const hero = $(".hero"), art = $("#heroArt");
     hero.addEventListener("pointermove", e => {
       const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
-      img.style.setProperty("--px", `${x * -24}px`); img.style.setProperty("--py", `${y * -18}px`);
-      clock.style.setProperty("--cx", `${x * 30}px`); clock.style.setProperty("--cy", `${y * 24}px`);
+      art.style.setProperty("--mx", x.toFixed(3)); art.style.setProperty("--my", y.toFixed(3));
+    });
+
+    // The same mouse-follow drift for the other visuals: each section tracks the cursor,
+    // and every image in it moves by its own depth (negative = moves the other way)
+    const followers = [
+      [".why-art img", 30], [".theme-art img", 16], [".speakers-art", -36],
+      [".gallery img", 18], [".faq-art", 26], [".register-img", -22]
+    ];
+    const sections = new Set();
+    followers.forEach(([sel, depth]) => $$(sel).forEach((el, i) => {
+      const vary = /theme|gallery/.test(sel) ? (i % 2 ? 1.3 : .8) : 1; // neighbours move at different speeds
+      el.classList.add("follow");
+      el.style.setProperty("--d", depth * vary);
+      const sec = el.closest("section"); if (sec) sections.add(sec);
+    }));
+    sections.forEach(sec => {
+      sec.addEventListener("pointermove", e => {
+        const r = sec.getBoundingClientRect();
+        sec.style.setProperty("--fx", ((e.clientX - r.left) / r.width - .5).toFixed(3));
+        sec.style.setProperty("--fy", ((e.clientY - r.top) / r.height - .5).toFixed(3));
+      });
+      sec.addEventListener("pointerleave", () => { sec.style.setProperty("--fx", 0); sec.style.setProperty("--fy", 0); });
     });
 
     // Magnetic buttons
@@ -504,43 +512,8 @@
     setTimeout(step, 2600);
   }
 
-  // Floating gold particles in the hero that shy away from the cursor
-  function goldDust() {
-    const cv = $("#dust"), ctx = cv.getContext("2d"), hero = $(".hero");
-    let w, h, dpr, parts = [], mouse = { x: -999, y: -999 }, visible = true, raf;
-    const resize = () => {
-      dpr = Math.min(2, devicePixelRatio || 1);
-      w = cv.clientWidth; h = cv.clientHeight;
-      cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const count = Math.round(Math.min(90, w * h / 16000));
-      parts = Array.from({ length: count }, () => ({
-        x: Math.random() * w, y: Math.random() * h, r: Math.random() * 1.6 + .4,
-        vx: (Math.random() - .5) * .15, vy: -(Math.random() * .35 + .08), a: Math.random() * .6 + .2, tw: Math.random() * Math.PI * 2
-      }));
-    };
-    const frame = () => {
-      ctx.clearRect(0, 0, w, h);
-      for (const p of parts) {
-        const dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy;
-        if (d2 < 14400) { const f = (14400 - d2) / 14400 * .9; p.x += dx / Math.sqrt(d2 + .01) * f * 2; p.y += dy / Math.sqrt(d2 + .01) * f * 2; }
-        p.x += p.vx; p.y += p.vy; p.tw += .03;
-        if (p.y < -5) { p.y = h + 5; p.x = Math.random() * w; }
-        if (p.x < -5) p.x = w + 5; if (p.x > w + 5) p.x = -5;
-        ctx.globalAlpha = p.a * (.6 + Math.sin(p.tw) * .4);
-        ctx.fillStyle = "#C8A96A";
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
-      }
-      raf = visible ? requestAnimationFrame(frame) : null;
-    };
-    hero.addEventListener("pointermove", e => { const r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
-    hero.addEventListener("pointerleave", () => (mouse.x = mouse.y = -999));
-    new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible && !raf) raf = requestAnimationFrame(frame); }).observe(hero);
-    addEventListener("resize", resize);
-    resize(); raf = requestAnimationFrame(frame);
-  }
-
-  /* ---------- Nav, progress bar, sticky CTA, ticker skew ---------- */
-  const nav = $("#nav"), bar = $("#progress"), sticky = $("#stickyCta"), ticker = $("#ticker"), why = $(".why");
+  /* ---------- Nav, progress bar, sticky CTA, ticker skew, scroll parallax ---------- */
+  const nav = $("#nav"), bar = $("#progress"), sticky = $("#stickyCta"), ticker = $("#ticker"), heroArt = $("#heroArt");
   let lastY = scrollY, skew = 0, ticking = false;
   const ctaZones = () => [$("#tickets"), $("#register"), $(".hero")].filter(Boolean);
   const onScroll = () => {
@@ -558,7 +531,7 @@
     if (!reduced) {
       skew = Math.max(-4, Math.min(4, (y - lastY) * .12));
       ticker.style.setProperty("--skew", `${skew}deg`);
-      if (why) why.style.setProperty("--par", `${(why.getBoundingClientRect().top) * -.15}px`);
+      if (heroArt && y < innerHeight * 1.2) heroArt.style.setProperty("--sy", `${y * .12}px`);
       clearTimeout(onScroll.t); onScroll.t = setTimeout(() => ticker.style.setProperty("--skew", "0deg"), 120);
     }
     lastY = y; ticking = false;
