@@ -28,18 +28,13 @@ You can edit these straight on github.com: open the file, click the ✏️ penci
 
 **Speaker photos:** put square images in `assets/img/speakers/` and set `"photo": "assets/img/speakers/name.jpg"`. Without a photo, the card shows gold initials.
 
-## Brand (from the Colour Book)
+## Brand
 
-| Role | Font | Colours |
-|---|---|---|
-| Title / Heading | Abril Fatface | Black `#0B0B0B` · Ink grey `#2B2B2B` |
-| Subtitle | Aileron | Mid grey `#8C8C8C` · Light grey `#D9D8D5` |
-| Subheading | Garet | Poster grey `#E9E8E6` · White `#FFFFFF` |
-| Body | Source Sans 3 | Gold `#C8A96A` · Deep gold `#A8843F` |
+Colours come from the Colour Book: Black `#0B0B0B`, Ink grey `#2B2B2B`, Mid grey `#8C8C8C`, Light grey `#D9D8D5`, Poster grey `#E9E8E6`, White `#FFFFFF`, Gold `#C8A96A`, Deep gold `#A8843F`. The pages are mostly white and soft grey, with gold kept to small details.
 
-Aileron and Garet aren't on Google Fonts. Drop the licensed files into `assets/fonts/` as `Aileron-Regular.woff2` and `Garet-Book.woff2` and they load automatically. Until then, Montserrat stands in. All colours live as variables at the top of `assets/css/style.css`.
+Type: **Archivo** for headings, labels and buttons, **Source Sans 3** for body text (both from Google Fonts). Abril Fatface was dropped in November 2026.
 
-The images in `assets/img/` were cropped from the Colour Book. Swap them for full-resolution originals when you have them, keeping the same file names.
+The illustrations are transparent cut-outs in `assets/img/visual-*.webp`. All colours live as variables at the top of `assets/css/style.css`.
 
 ## Put it on GitHub
 
@@ -82,5 +77,5 @@ content/*.json        all editable content
 assets/css/style.css  styles + brand variables
 assets/js/main.js     renders content, countdown, agenda logic
 assets/img/           logo, hero, visuals
-assets/fonts/         (optional) Aileron + Garet files
+assets/fonts/         (unused, kept for local font files)
 ```
